@@ -1,0 +1,17 @@
+timestamp,cpu,arch,os,cores,avx512,zig_version,git_sha,tag,key_type,key_len,shared_prefix,num_elements,num_iterations,num_runs,tree_type,search_type,test,mean_ns,median_ns,stddev_ns,min_ns,max_ns
+2026-12-22T21:07:15Z,Apple M1 Pro,arm64,darwin,10,false,0.17.0,a945f90,,f32,,,5000,100000,10,random,Successful,Standard,66.62,57.04,28.04,55.36,145.78
+2026-12-22T21:07:15Z,Apple M1 Pro,arm64,darwin,10,false,0.17.0,a945f90,,f32,,,5000,100000,10,random,Successful,Sentinel,77.86,70.74,18.89,70.57,130.72
+2026-12-22T21:07:15Z,Apple M1 Pro,arm64,darwin,10,false,0.17.0,a945f90,,f32,,,5000,100000,10,random,Successful,Two-Way,76.21,71.66,12.17,71.58,110.3
+2026-12-22T21:07:15Z,Apple M1 Pro,arm64,darwin,10,false,0.17.0,a945f90,,f32,,,5000,100000,10,random,Successful,Three-Way,57.82,55.35,6.3,55.3,75.46
+2026-12-22T21:07:15Z,Apple M1 Pro,arm64,darwin,10,false,0.17.0,a945f90,,f32,,,5000,100000,10,random,Unsuccessful,Standard,63.89,63.24,2.21,61.43,67.23
+2026-12-22T21:07:15Z,Apple M1 Pro,arm64,darwin,10,false,0.17.0,a945f90,,f32,,,5000,100000,10,random,Unsuccessful,Sentinel,81.4,81.91,1.06,79.54,82.33
+2026-12-22T21:07:15Z,Apple M1 Pro,arm64,darwin,10,false,0.17.0,a945f90,,f32,,,5000,100000,10,random,Unsuccessful,Two-Way,73.3,73.81,1.02,71.65,74.4
+2026-12-22T21:07:15Z,Apple M1 Pro,arm64,darwin,10,false,0.17.0,a945f90,,f32,,,5000,100000,10,random,Unsuccessful,Three-Way,65.16,65.59,0.96,63.55,66.26
+2026-12-22T21:07:15Z,Apple M1 Pro,arm64,darwin,10,false,0.17.0,a945f90,,f32,,,5000,100000,10,balanced,Successful,Standard,60.84,60.78,0.13,60.69,61.05
+2026-12-22T21:07:15Z,Apple M1 Pro,arm64,darwin,10,false,0.17.0,a945f90,,f32,,,5000,100000,10,balanced,Successful,Sentinel,37.28,37.06,0.49,36.86,38.2
+2026-12-22T21:07:15Z,Apple M1 Pro,arm64,darwin,10,false,0.17.0,a945f90,,f32,,,5000,100000,10,balanced,Successful,Two-Way,29.17,29.14,0.09,29.08,29.38
+2026-12-22T21:07:15Z,Apple M1 Pro,arm64,darwin,10,false,0.17.0,a945f90,,f32,,,5000,100000,10,balanced,Successful,Three-Way,57.96,57.94,0.13,57.8,58.14
+2026-12-22T21:07:15Z,Apple M1 Pro,arm64,darwin,10,false,0.17.0,a945f90,,f32,,,5000,100000,10,balanced,Unsuccessful,Standard,65.72,65.59,0.42,65.27,66.77
+2026-12-22T21:07:15Z,Apple M1 Pro,arm64,darwin,10,false,0.17.0,a945f90,,f32,,,5000,100000,10,balanced,Unsuccessful,Sentinel,33.45,33.39,0.26,33.14,33.9
+2026-12-22T21:07:15Z,Apple M1 Pro,arm64,darwin,10,false,0.17.0,a945f90,,f32,,,5000,100000,10,balanced,Unsuccessful,Two-Way,29.4,29.36,0.3,29.11,29.93
+2026-12-22T21:07:15Z,Apple M1 Pro,arm64,darwin,10,false,0.17.0,a945f90,,f32,,,5000,100000,10,balanced,Unsuccessful,Three-Way,65.03,65.03,0.13,64.87,65.24
