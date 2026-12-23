@@ -1,0 +1,17 @@
+timestamp,cpu,arch,os,cores,avx512,zig_version,git_sha,tag,key_type,key_len,shared_prefix,num_elements,num_iterations,num_runs,tree_type,search_type,test,mean_ns,median_ns,stddev_ns,min_ns,max_ns
+2026-12-23T04:58:22Z,Intel(R) Core(TM) i5-7500T CPU @ 2.70GHz,x86_64,linux,4,false,0.17.0,a945f90,,string,64,48,5000,100000,10,random,Successful,Standard,1279.14,1279.27,1.35,1276.96,1281.16
+2026-12-23T04:58:22Z,Intel(R) Core(TM) i5-7500T CPU @ 2.70GHz,x86_64,linux,4,false,0.17.0,a945f90,,string,64,48,5000,100000,10,random,Successful,Sentinel,740.51,739.41,6.33,734.19,756.05
+2026-12-23T04:58:22Z,Intel(R) Core(TM) i5-7500T CPU @ 2.70GHz,x86_64,linux,4,false,0.17.0,a945f90,,string,64,48,5000,100000,10,random,Successful,Two-Way,705.85,705.57,2.46,702.89,710.08
+2026-12-23T04:58:22Z,Intel(R) Core(TM) i5-7500T CPU @ 2.70GHz,x86_64,linux,4,false,0.17.0,a945f90,,string,64,48,5000,100000,10,random,Successful,Three-Way,969.66,961.09,27.61,958.34,1048.06
+2026-12-23T04:58:22Z,Intel(R) Core(TM) i5-7500T CPU @ 2.70GHz,x86_64,linux,4,false,0.17.0,a945f90,,string,64,48,5000,100000,10,random,Unsuccessful,Standard,1514.29,1513.42,2.73,1511.83,1520.15
+2026-12-23T04:58:22Z,Intel(R) Core(TM) i5-7500T CPU @ 2.70GHz,x86_64,linux,4,false,0.17.0,a945f90,,string,64,48,5000,100000,10,random,Unsuccessful,Sentinel,884.32,884.03,2.16,881.44,887.8
+2026-12-23T04:58:22Z,Intel(R) Core(TM) i5-7500T CPU @ 2.70GHz,x86_64,linux,4,false,0.17.0,a945f90,,string,64,48,5000,100000,10,random,Unsuccessful,Two-Way,779.76,779.33,2.84,776.02,784.71
+2026-12-23T04:58:22Z,Intel(R) Core(TM) i5-7500T CPU @ 2.70GHz,x86_64,linux,4,false,0.17.0,a945f90,,string,64,48,5000,100000,10,random,Unsuccessful,Three-Way,1138.94,1136.76,10.25,1132.79,1167.37
+2026-12-23T04:58:22Z,Intel(R) Core(TM) i5-7500T CPU @ 2.70GHz,x86_64,linux,4,false,0.17.0,a945f90,,string,64,48,5000,100000,10,balanced,Successful,Standard,925.85,924.28,5.02,922.44,939.36
+2026-12-23T04:58:22Z,Intel(R) Core(TM) i5-7500T CPU @ 2.70GHz,x86_64,linux,4,false,0.17.0,a945f90,,string,64,48,5000,100000,10,balanced,Successful,Sentinel,568.31,567.88,1.85,566.33,571.74
+2026-12-23T04:58:22Z,Intel(R) Core(TM) i5-7500T CPU @ 2.70GHz,x86_64,linux,4,false,0.17.0,a945f90,,string,64,48,5000,100000,10,balanced,Successful,Two-Way,542.85,542.45,1.67,540.3,546.07
+2026-12-23T04:58:22Z,Intel(R) Core(TM) i5-7500T CPU @ 2.70GHz,x86_64,linux,4,false,0.17.0,a945f90,,string,64,48,5000,100000,10,balanced,Successful,Three-Way,717.5,715.04,7.83,713.51,739.36
+2026-12-23T04:58:22Z,Intel(R) Core(TM) i5-7500T CPU @ 2.70GHz,x86_64,linux,4,false,0.17.0,a945f90,,string,64,48,5000,100000,10,balanced,Unsuccessful,Standard,1163.01,1162.62,1.89,1160.85,1166.59
+2026-12-23T04:58:22Z,Intel(R) Core(TM) i5-7500T CPU @ 2.70GHz,x86_64,linux,4,false,0.17.0,a945f90,,string,64,48,5000,100000,10,balanced,Unsuccessful,Sentinel,710.26,708.84,5.8,704.9,725.75
+2026-12-23T04:58:22Z,Intel(R) Core(TM) i5-7500T CPU @ 2.70GHz,x86_64,linux,4,false,0.17.0,a945f90,,string,64,48,5000,100000,10,balanced,Unsuccessful,Two-Way,617.64,617.66,1.48,615.5,619.92
+2026-12-23T04:58:22Z,Intel(R) Core(TM) i5-7500T CPU @ 2.70GHz,x86_64,linux,4,false,0.17.0,a945f90,,string,64,48,5000,100000,10,balanced,Unsuccessful,Three-Way,892.67,889.53,8.7,887.81,916.6
