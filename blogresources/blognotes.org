@@ -1,74 +1,92 @@
 * Notes on the binary search blog post
+** About Arne Andersson
+- Homepage: https://user.it.uu.se/~arneande/index.html
+- LinkedIn: https://www.linkedin.com/in/arne-andersson-01a106/?isSelfProfile=false
+- Academic roles: Professor at Uppsala University; Associate Professor at Lund University
+- Industry: VP Development at Trade Extensions (sold to Coupa Software)
+- Fun fact: Plays the trumpet
+- PhD Thesis: A. Andersson, /Efficient Search Trees/, Ph.D. Thesis, Lund University, Sweden, 1990.
+- Notable contributions:
+  - *The AA Tree*: A specialized variation of a red-black balanced binary search tree named after him. It drastically simplifies the standard red-black tree insertion and deletion algorithms by introducing two strict, structural rules using Skew and Split rotations.
+  - *Two-Way Comparison Searching*: A method that optimizes search operations within binary search trees by eliminating redundant equality checks until the search path reaches a leaf node.
+
 ** Notes on the paper
-Re-run through the paper 
+Re-run through the paper
 
 Arne Andersson "A note on searching in a binary search tree"
 
-1991 before his paper AA trees 
+1991 before his paper AA trees
 
 *** Summary of paper
 
-Present a two-way comparisons algorithm for the BST search
+Present a two-way comparisons algorithm for the BST search (uses at most 1 more comparison than 3-way).
 
-3 way comparison means < == or > 
-high level languages need to implement this as three comparisons
-unless you use asm or C++ <=> or zig built in  mem compare which can do a single compare and then branches
+3-way comparison means <, ==, or >
+- He notes that modern high-level languages don't support 3-way comparison, so it becomes two 2-way comparisons (e.g. == and <) at each step instead of a single 3-way comparison — unless you use asm, C++ <=>, or Zig's built-in order/compare which can do a single compare and then branches.
+- Typical implementation: check < (go left), check > (go right), otherwise found — plus a null check at each step.
+- TODO: don't fully understand some nuance here.
 
-andersson's method forces one (two-way) comparison per level only
+Andersson's method forces one (two-way) element comparison per level only.
 
-Introduction 
+Because BST search is a common operation it's worthwhile to optimize.
 
-three way comparison is assumed to be present but at time of writing is not and becomes two comparisons
+Standard search is given in Modula-2:
+- observation: a while loop, not recursive
 
-because it's a common operation it's worthwhile to optimize
+Sentinel search presented (putting the sentinel at the leaves):
+- advantage is that null checks are removed
 
-standard search is given in modula 2
-  observation: a while loop not recursive
-
-sentinel search presented
-  describe
-  advantage is that it null checks are removed
-
-two way search
-  not novel 
-  appears in knuth 
-
-  instead of moving the null checks we remove an extra comparison at each node
+Two-way search:
+- not novel; appears in Knuth
+- instead of removing the null checks, we remove an extra element comparison at each node
 
 "In the likely case that element-comparisons are more expensive than pointer operations, our improvement is more significant than the improvement caused by using a sentinel"
 
-the improved algorithm
+*** Comparison count breakdown
 
-presented as a theorem and proof 
+Standard search (up to 3 comparisons per loop):
+- At each step check the tree is not null [1] and the tree does not contain the target [2]
+- Next check for < and go left if true [3]
+- Else go right (no comparison)
 
-**Theorem 1** *A node in a binary search tree with height h can be found in h + 1 two-way comparisons.*
+Sentinel search (2 comparisons per loop and 1 at the end):
+- ~while key != target~ [1]
+  - ~if <~ [2] go left
+  - ~else~ go right
+- Final check: is the found element the target or the sentinel?
 
-**Proof:** 
+Two-Way search (2 comparisons per loop and 2 at the end):
+- ~candidate = null~
+- ~while tree != null~ [1]
+  - ~if <~ [2] go left
+  - ~else~ go right (save ~candidate~)
+- At the bottom of the tree we do two comparisons:
+  - ~if candidate != null and candidate == target~: we found it
+
+Note: deletion is cheaper because instead of finding the element first and then a leaf, we find both in one pass.
+
+*** Theorem and proof
+
+*Theorem 1* /A node in a binary search tree with height h can be found in h + 1 two-way comparisons./
+
+*Proof:*
 "When the searched node is reached the algorithm does not terminate but continues in the right subtree. Since all elements in that subtree are larger than the one searched for, the algorithm will make no more right turns after passing that node. Thus if the element searched for is to be found in the tree it has to be in the node where the last right turn was made, which is the node referred to by candidate."
 
+He mentions here that it can be recursive and also gives a delete and insert that can be done in one pass since it always goes to the bottom.
 
-he mentions here that it can be recursive and also it gives a delete and insert that can be done in one pass since it always goes to the bottom
+He notes that the cost is depth + 1.
 
-he notes that the cost is depth + 1
+*** Experimental results
 
-Experimental Results...
+Hardware info and description of the figures.
 
-hardware info and description of the figrues
+Method of measurement:
+To measure the cost of unsuccessful search the same procedure was followed, except that the /i/th element in the array is chosen as the average between the /i/th and /(i+1)/th element in the tree, and the last element in the array is made larger than all elements in the tree.
 
-method of measurement 
-
-To measure the cost of unsuccessful search the same procedure was followed, except that the *ith* element in the array is chosen as the average between the *ith* and *(i+1)th* element in the tree, and the last element in the array is made larger than all elements in the tree.
-
-std deviation 5% for random and 1% for balanced trees
-
-26-44% speedup for 2-way 
-
-  algorithm helped more than balancing 
-
-sentinel - not speed up 
-
-
-
+- std deviation: 5% for random and 1% for balanced trees
+- 26-44% speedup for 2-way
+  - algorithm helped more than balancing
+- sentinel - not a speedup
 
 *** Questions
 **** is the two-way vs three-way code more efficient today or does it depend on the slow comparisons
@@ -111,32 +129,34 @@ The Cost of State: TCO struggled with the original Two-Way search because it pas
 ** Optimize away
 Are you planning to inspect the exact assembly diffs (via objdump or Godbolt) to see exactly how LLVM optimized away the optional candidate parameter during the Two-Way search refactor?
 ** Why floating point?
-Based on the text of the paper, the author **does not explicitly state** why floating-point data types (REAL, DOUBLE, DIGITS) were used for the keys. However, looking closely at the author's claims earlier in the paper, it becomes very clear why this choice was made.
+Based on the text of the paper, the author *does not explicitly state* why floating-point data types (~REAL~, ~DOUBLE~, ~DIGITS~) were used for the keys. However, looking closely at the author's claims earlier in the paper, it becomes very clear why this choice was made.
 
 Here is the breakdown of why floating-point numbers were used for the experimental benchmark:
 
-### The Core Reason: Making Comparisons Expensive
+*** The Core Reason: Making Comparisons Expensive
 
 In the Introduction, the author makes this crucial statement:
 
-> *"In the likely case that element-comparisons are more expensive than pointer operations, our improvement is more significant than the improvement caused by using a sentinel."*
+#+BEGIN_QUOTE
+"In the likely case that element-comparisons are more expensive than pointer operations, our improvement is more significant than the improvement caused by using a sentinel."
+#+END_QUOTE
 
 The entire premise of the improved algorithm is to reduce the number of key comparisons from two down to one per visited node, at the cost of a few extra pointer assignments.
 
 To prove that this trade-off is worthwhile in an experiment, the author needed to ensure that comparing two elements was genuinely "expensive" for the CPU.
 
-### The Context of 1991 Hardware
+*** The Context of 1991 Hardware
 
 In 1991, the hardware used for the tests (Sun 3/180, VAX/780, IBM PS/2 55X) handled different data types with vastly different performance profiles:
 
-* **Integers and Pointers:** Comparing simple integers or moving pointers around memory was very fast, typically taking just a few CPU cycles.
-* **Floating-Point Numbers:** Comparing `REAL` or `DOUBLE` types was significantly more computationally heavy. Even with a math co-processor (which the author explicitly notes was present on the IBM PS/2), floating-point operations took considerably more cycles than integer operations.
+- *Integers and Pointers:* Comparing simple integers or moving pointers around memory was very fast, typically taking just a few CPU cycles.
+- *Floating-Point Numbers:* Comparing ~REAL~ or ~DOUBLE~ types was significantly more computationally heavy. Even with a math co-processor (which the author explicitly notes was present on the IBM PS/2), floating-point operations took considerably more cycles than integer operations.
 
-### The Experimental Strategy
+*** The Experimental Strategy
 
-If the author had used basic integers for the keys, the time spent comparing elements might have been nearly identical to the time spent on the extra pointer assignments (`candidate := T`). This would have resulted in a minimal or non-existent measurable speedup, masking the algorithmic efficiency of the two-way search.
+If the author had used basic integers for the keys, the time spent comparing elements might have been nearly identical to the time spent on the extra pointer assignments (~candidate := T~). This would have resulted in a minimal or non-existent measurable speedup, masking the algorithmic efficiency of the two-way search.
 
-By deliberately choosing floating-point numbers (`REAL` in Modula-2, `DOUBLE` in Turbo-Pascal, and `DIGITS(18)` in Ada), the author artificially inflated the cost of the comparison operation relative to the pointer operations. This created a scenario where removing one comparison per node yielded the dramatic 26–44% speedup highlighted in the results.
+By deliberately choosing floating-point numbers (~REAL~ in Modula-2, ~DOUBLE~ in Turbo-Pascal, and ~DIGITS(18)~ in Ada), the author artificially inflated the cost of the comparison operation relative to the pointer operations. This created a scenario where removing one comparison per node yielded the dramatic 26–44% speedup highlighted in the results.
 
 
 ** Insights
@@ -158,73 +178,41 @@ Today, the trade-off has inverted: predicting a branch is virtually free, but wr
 
 
 
-** Paper 
-The central topic is Arne Andersson's paper "A Note on Searching in a Binary Tree".
+** Hardware notes
+*** IBM PS/2 55X
+- History reference: https://www.ibm.com/history/ps-2
 
-A method to search a tree with 2-way comparisons is presented and is only 1 more comparison than 3-way.
-
-He notes that modern high-level languages don't support 3-way.
-
-TODO don't fully understand some nuance here. 
-
-Typical implementation, 3-way comparison... is it <, go left, is it > go right, otherwise you found it.
-Plus a check at each "go in direction" operation. 
-
-In generated code likely does 2 2-way comparisons (== and <) at each step instead of doing a single 3-way comparison.
-
-We talk about the sentinel method first. Putting the sentinel at the leaves. 
-
-Comparison... 
-Standard search (Up to 3 comparisons per loop)
-At each step check the tree is not null[1] and the tree does not contain the target[2] 
-Next check for < then and go left if true (compare <) [3]
-Else go right  (no comparison)
-
-Sentinel search (2 comparisons per loop and 1 at the end)
-while key not the target [1] 
-  if < [2] go left
-  else go right
-
-final check, is found element the target or not
-
-next we get to Arne's contribution:
-
-Two Way Search (2 comparisons per loop and 2 at the end)
-
-candidate = null
-While tree is not null [1] 
-  if < [2] go left
-  else go right (save candidate)
-
-At the bottom of the tree we do two comparisons:
-  if candidate not null and candidate == target 
-     we found it
-
-Note: deletion is cheaper because instead of finding the element first and then a leaf, we find both 
-** Hardware notes 
 Based on the paper's text and the historical context of the listed hardware and software, the DOUBLE data type is 64 bits (8 bytes).
 
 Here is the breakdown of how that is determined from the text:
+- The Software and Hardware Context: In the "Experimental Results" section, the author states that the DOUBLE data type was used specifically when running the experiment on an "IBM PS/2 55X (with math co-processor) with Turbo Pascal 5.5."
+- Turbo Pascal 5.5 Specifications (circa 1989-1991): Borland's Turbo Pascal 5.5 included standard support for IEEE 754 floating-point formats, provided a math co-processor (like the Intel 80387) was present.
+- The Data Types: While the standard software-emulated Real type in older Pascal versions was 48 bits (6 bytes), the explicit DOUBLE type introduced for x87 math co-processors conforms to the IEEE 754 double-precision standard, which is exactly 64 bits.
 
-The Software and Hardware Context: In the "Experimental Results" section, the author states that the DOUBLE data type was used specifically when running the experiment on an "IBM PS/2 55X (with math co-processor) with Turbo Pascal 5.5."
+*** Sun Workstation (Sun 3/180)
+Good catch on the Motorola architecture, though a slight correction—the Sun 3/180 actually used the Motorola 68020 processor paired with a 68881 math coprocessor. Sun didn't switch to the 68030 until the later Sun-3x models (like the 3/80). On this hardware, the author used the REAL data type in Sun Modula-2. Following standard Wirth language conventions, REAL maps to an IEEE 754 single-precision float, making it exactly 32 bits (half the size of the IBM's 64-bit DOUBLE).
 
-Turbo Pascal 5.5 Specifications (circa 1989-1991): Borland's Turbo Pascal 5.5 included standard support for IEEE 754 floating-point formats, provided a math co-processor (like the Intel 80387) was present.
+Sun 3/180 specs (Sun Hardware Reference Part 1):
+- Processor: Motorola 68020 running at 16.67 MHz
+- FPU: Motorola 68881 floating-point coprocessor
+- MMU: Proprietary Sun-3 Memory Management Unit (8 hardware contexts)
+- Performance: Approximately 2 MIPS
+- Chassis Type: Rackmount enclosure (essentially a rackmount version of the Sun 3/160)
+- Bus: VMEbus with 12 slots
+- Memory: 16 MB physical RAM documented (256 MB virtual memory)
+- Operating Systems: Supported SunOS versions (typically SunOS 3.x through 4.x) and community ports like NetBSD/sun3
 
-The Data Types: While the standard software-emulated Real type in older Pascal versions was 48 bits (6 bytes), the explicit DOUBLE type introduced for x87 math co-processors conforms to the IEEE 754 double-precision standard, which is exactly 64 bits.
+*** Digital VAX-11/780
+- VAX image reference: https://www.computerhistory.org/revolution/mainframe-computers/7/182/736
 
-The Sun Workstation (Sun 3/180): Good catch on the Motorola architecture, though a slight correction—the Sun 3/180 actually used the Motorola 68020 processor paired with a 68881 math coprocessor. 
-
-Sun didn't switch to the 68030 until the later Sun-3x models (like the 3/80). On this hardware, the author used the REAL data type in Sun Modula-2. 
-
-Following standard Wirth language conventions, REAL maps to an IEEE 754 single-precision float, making it exactly 32 bits (half the size of the IBM's 64-bit DOUBLE).  
-
-The "Mainframe" (VAX/780): Technically classified as a "superminicomputer," the Digital VAX-11/780 ran Digital Ada using a DIGITS(18) declaration. 
+Technically classified as a "superminicomputer," the Digital VAX-11/780 ran Digital Ada using a DIGITS(18) declaration.
 
 In Ada, this is a strict compiler constraint demanding a type capable of at least 18 decimal digits of precision. A 64-bit float (like VAX's native D_floating or G_floating formats) maxes out at about 15 to 17 decimal digits. To satisfy digits 18, the compiler was forced to use VAX's H_floating quad-precision format, which is an enormous 128 bits.
 
+*** Summary tables
 | Computer     | Compiler                            | Notes                                               |
 |--------------+-------------------------------------+-----------------------------------------------------|
-| Sun 3/180    | Sun Modula-2 2.2 (max optimization) | Motorola 68020-based workstation (≈ 16–20 MHz)      |
+| Sun 3/180    | Sun Modula-2 2.2 (max optimization) | Motorola 68020-based workstation (16.67 MHz)        |
 | VAX/780      | Digital Ada compiler                | DEC VAX-11/780, VAX architecture                    |
 | IBM PS/2 55X | Turbo Pascal 5.5                    | Intel 80386-based PC (with 80387 math co-processor) |
 

@@ -1,0 +1,51 @@
+* Notes on the Software, Practice and Experience issue
+
+Vol 21 1991
+
+Note appeared alongside:
+
+Paul Austin, Kevin Murray, and Andy J. Wellings — The Design of an Operating System for a Scalable Parallel Computing Engine (pp. 989–1013)
+Kyoji Umemura — Floating-point Number LISP (pp. 1015–1026)
+John A. Dundas III — Implementing Dynamic Minimal-prefix Tries (pp. 1027–1040)
+Stephen A. Rees and James P. Black — An Experimental Investigation of Distributed Matrix Multiplication Techniques (pp. 1041–1063)
+P. D. Smith — Experiments with a Very Fast Substring Search Algorithm (pp. 1065–1074)
+Lee J. White and Bogdan Wiszniewski — Path Testing of Computer Programs with Loops Using a Tool for Simple Loop Patterns (pp. 1075–1102)
+Kar-Wing Edward Lor — Operational Definitions for System Requirements as the Basis of Design Automation (pp. 1103–1124)
+
+Searched web: ""Andy Wellings" OR "Andy J. Wellings" "Real-Time Systems" Ada RTSJ, "P. D. Smith" "Experiments with a Very Fast Substring Search Algorithm" citations OR "Smith algorithm", "Lee J. White" software testing "Case Western" OR "domain testing" OR "firewall", "Implementing Dynamic Minimal-prefix Tries" "John A. Dundas" citations OR trie"
+Searched web: ""Kyoji Umemura" Toyohashi OR NTT OR "Floating-point Number LISP", "James P. Black" Waterloo "Software: Practice and Experience" OR distributed, "Bogdan Wiszniewski" Gdansk software testing, "Kar-Wing Edward Lor" OR "Edward Lor" "Operational Definitions for System Requirements""
+Searched web: ""Peter D. Smith" OR "P. D. Smith" "Northridge" OR "substring" "Software: Practice and Experience", "John A. Dundas" OR "John Dundas" Caltech OR JPL OR trie, "Andy Wellings" award OR "Real-Time Specification for Java" OR "York" professor, "Arne Andersson" "AA tree" OR "exponential search" OR "Uppsala""
+
+Yes—both a couple of the papers themselves and several of the authors went on to have significant, lasting impact:
+
+### Standout articles from Vol. 21, No. 10
+
+- **P. D. Smith — *Experiments with a Very Fast Substring Search Algorithm* (pp. 1065–1074)**
+  - Introduced what became known as the **[Smith algorithm](https://xlinux.nist.gov/dads/HTML/smithAlgorithm.html)** (catalogued in NIST's *Dictionary of Algorithms and Data Structures* and standard exact string-matching surveys). Building on Daniel Sunday's 1990 Quick Search, Smith combined the Horspool and Quick Search bad-character heuristics by taking the maximum of the two shift values—still a textbook reference point in string-searching benchmarks.
+- **Arne Andersson — *A Note on Searching in a Binary Search Tree* (pp. 1125–1128)**
+  - Beyond this widely cited note's deferred-equality trick, Andersson went on to invent **AA trees** (1993) and **exponential search trees** (1995, later extended with Mikkel Thorup in *JACM*), became a professor at Uppsala University, and founded **Trade Extensions**.
+- **John A. Dundas III — *Implementing Dynamic Minimal-prefix Tries* (pp. 1027–1040)**
+  - Remained a steady reference in the compressed/dynamic trie literature (including double-array and dynamic trie compression studies). On the industry/infrastructure side, Dundas spent 20 years at **NASA JPL** (including work on the Deep Space Network and founding the **Los Nettos** regional research network), later became **Director of IT Services at Caltech**, and went on to serve as **VP and CTO of CENIC** (operator of California's CalREN research network).
+
+---
+
+### Authors who went on to major academic impact
+
+- **Andy J. Wellings** (*The Design of an Operating System for a Scalable Parallel Computing Engine*, pp. 989–1013)
+  - Became one of the leading authorities in **real-time systems and programming languages** (Professor of Real-Time Systems at the University of York).
+  - Co-authored (with Alan Burns) the standard textbook *Real-Time Systems and Programming Languages* (four editions) and *Concurrent and Real-Time Programming in Ada*.
+  - Served on the core expert group that created the **Real-Time Specification for Java (RTSJ)** and later became **European Editor-in-Chief of *Software: Practice and Experience*** itself.
+- **Lee J. White** (with **Bogdan Wiszniewski** — *Path Testing of Computer Programs with Loops...*, pp. 1075–1102)
+  - A pioneer of **software testing**—already famous for co-creating **domain testing** (White & Cohen, 1980), he went on to establish **firewall-based regression testing** (including for GUIs and configurable software) and chaired CS departments at Ohio State, the University of Alberta, and Case Western Reserve University.
+  - Co-author **Bogdan Wiszniewski** went on to lead a department at **Gdańsk University of Technology**, publishing extensively on distributed software testing and debugging.
+- **Kyoji Umemura** (*Floating-point Number LISP*, pp. 1015–1026)
+  - Moved from NTT's Software Laboratories to **Toyohashi University of Technology** (Professor Emeritus as of 2024), where he became a prominent researcher in Japan in **information retrieval, NLP, and enterprise full-text search**.
+- **James P. Black** (with **Stephen A. Rees** — *Distributed Matrix Multiplication Techniques*, pp. 1041–1063)
+  - Had a long career at the **University of Waterloo** researching distributed-system monitoring/visualization, pervasive computing, and later explainable Markov decision processes.
+- **Kar-Wing Edward Lor** (*Operational Definitions for System Requirements...*, pp. 1103–1124)
+  - Drawn from his 1988 UCLA PhD dissertation on formalizing system verification diagrams for real-time design automation; a narrower, niche paper compared to the others above.
+
+---
+
+*(Fun context for a blog post: 1991 was a banner year for **Software: Practice and Experience** Vol. 21 overall—the very next issue, No. 11 in November 1991, published both **Fruchterman & Reingold's** hugely influential force-directed graph drawing paper and **Hume & Sunday's** "Fast String Searching," while earlier 1991 issues featured **Peter Norvig**, **Simon Peyton Jones**, **John Ousterhout**, and **Fraser & Hanson**.)*
+
