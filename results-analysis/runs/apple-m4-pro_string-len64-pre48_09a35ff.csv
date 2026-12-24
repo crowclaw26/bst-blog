@@ -1,0 +1,17 @@
+timestamp,cpu,arch,os,cores,avx512,zig_version,git_sha,tag,key_type,key_len,shared_prefix,num_elements,num_iterations,num_runs,tree_type,search_type,test,mean_ns,median_ns,stddev_ns,min_ns,max_ns
+2026-12-23T17:40:22Z,Apple M4 Pro,arm64,darwin,14,,0.17.0,09a35ff,,string,64,48,5000,100000,10,random,Successful,Standard,509.84,504.54,10.8,498.63,525.48
+2026-12-23T17:40:22Z,Apple M4 Pro,arm64,darwin,14,,0.17.0,09a35ff,,string,64,48,5000,100000,10,random,Successful,Sentinel,331.23,329.18,8.74,321.34,344.36
+2026-12-23T17:40:22Z,Apple M4 Pro,arm64,darwin,14,,0.17.0,09a35ff,,string,64,48,5000,100000,10,random,Successful,Two-Way,370.87,366.53,9.4,360.01,387.01
+2026-12-23T17:40:22Z,Apple M4 Pro,arm64,darwin,14,,0.17.0,09a35ff,,string,64,48,5000,100000,10,random,Successful,Three-Way,315.21,312.7,7.62,305.83,325.98
+2026-12-23T17:40:22Z,Apple M4 Pro,arm64,darwin,14,,0.17.0,09a35ff,,string,64,48,5000,100000,10,random,Unsuccessful,Standard,594.37,593.32,6.37,581.67,601.75
+2026-12-23T17:40:22Z,Apple M4 Pro,arm64,darwin,14,,0.17.0,09a35ff,,string,64,48,5000,100000,10,random,Unsuccessful,Sentinel,391.64,392.56,3.98,385.37,396.5
+2026-12-23T17:40:22Z,Apple M4 Pro,arm64,darwin,14,,0.17.0,09a35ff,,string,64,48,5000,100000,10,random,Unsuccessful,Two-Way,393.21,392.74,4.17,387.1,400.06
+2026-12-23T17:40:22Z,Apple M4 Pro,arm64,darwin,14,,0.17.0,09a35ff,,string,64,48,5000,100000,10,random,Unsuccessful,Three-Way,372.54,371.93,5.28,366.7,386.15
+2026-12-23T17:40:22Z,Apple M4 Pro,arm64,darwin,14,,0.17.0,09a35ff,,string,64,48,5000,100000,10,balanced,Successful,Standard,364.55,363.55,3.81,358.76,371.24
+2026-12-23T17:40:22Z,Apple M4 Pro,arm64,darwin,14,,0.17.0,09a35ff,,string,64,48,5000,100000,10,balanced,Successful,Sentinel,248.94,249.07,2.91,244.63,253.27
+2026-12-23T17:40:22Z,Apple M4 Pro,arm64,darwin,14,,0.17.0,09a35ff,,string,64,48,5000,100000,10,balanced,Successful,Two-Way,284.29,284.95,2.29,280.21,287.08
+2026-12-23T17:40:22Z,Apple M4 Pro,arm64,darwin,14,,0.17.0,09a35ff,,string,64,48,5000,100000,10,balanced,Successful,Three-Way,237.58,235.76,5.11,232.85,250.22
+2026-12-23T17:40:22Z,Apple M4 Pro,arm64,darwin,14,,0.17.0,09a35ff,,string,64,48,5000,100000,10,balanced,Unsuccessful,Standard,454.92,454.1,8.3,443.01,470.8
+2026-12-23T17:40:22Z,Apple M4 Pro,arm64,darwin,14,,0.17.0,09a35ff,,string,64,48,5000,100000,10,balanced,Unsuccessful,Sentinel,307.17,305.16,5.86,301.39,320.53
+2026-12-23T17:40:22Z,Apple M4 Pro,arm64,darwin,14,,0.17.0,09a35ff,,string,64,48,5000,100000,10,balanced,Unsuccessful,Two-Way,316.86,317.19,5.85,309.03,326.92
+2026-12-23T17:40:22Z,Apple M4 Pro,arm64,darwin,14,,0.17.0,09a35ff,,string,64,48,5000,100000,10,balanced,Unsuccessful,Three-Way,308.56,301.94,23.36,292.04,369.56

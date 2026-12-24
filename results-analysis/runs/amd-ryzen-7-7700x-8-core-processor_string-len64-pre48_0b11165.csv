@@ -1,0 +1,17 @@
+timestamp,cpu,arch,os,cores,avx512,zig_version,git_sha,tag,key_type,key_len,shared_prefix,num_elements,num_iterations,num_runs,tree_type,search_type,test,mean_ns,median_ns,stddev_ns,min_ns,max_ns
+2026-12-23T17:29:10Z,AMD Ryzen 7 7700X 8-Core Processor,AMD64,windows,16,true,0.17.0,0b11165,,string,64,48,5000,100000,10,random,Successful,Standard,460.98,459.26,8.78,452.33,482.75
+2026-12-23T17:29:10Z,AMD Ryzen 7 7700X 8-Core Processor,AMD64,windows,16,true,0.17.0,0b11165,,string,64,48,5000,100000,10,random,Successful,Sentinel,303.98,302.75,4.7,299.83,314.7
+2026-12-23T17:29:10Z,AMD Ryzen 7 7700X 8-Core Processor,AMD64,windows,16,true,0.17.0,0b11165,,string,64,48,5000,100000,10,random,Successful,Two-Way,348.51,342.39,13.29,336.44,374.4
+2026-12-23T17:29:10Z,AMD Ryzen 7 7700X 8-Core Processor,AMD64,windows,16,true,0.17.0,0b11165,,string,64,48,5000,100000,10,random,Successful,Three-Way,303.27,301.67,3.24,300.71,311.22
+2026-12-23T17:29:10Z,AMD Ryzen 7 7700X 8-Core Processor,AMD64,windows,16,true,0.17.0,0b11165,,string,64,48,5000,100000,10,random,Unsuccessful,Standard,535.5,536.53,5.26,526.63,544.34
+2026-12-23T17:29:10Z,AMD Ryzen 7 7700X 8-Core Processor,AMD64,windows,16,true,0.17.0,0b11165,,string,64,48,5000,100000,10,random,Unsuccessful,Sentinel,359.34,358.11,4.3,355.47,368.83
+2026-12-23T17:29:10Z,AMD Ryzen 7 7700X 8-Core Processor,AMD64,windows,16,true,0.17.0,0b11165,,string,64,48,5000,100000,10,random,Unsuccessful,Two-Way,375.31,374.9,2.59,370.78,379.5
+2026-12-23T17:29:10Z,AMD Ryzen 7 7700X 8-Core Processor,AMD64,windows,16,true,0.17.0,0b11165,,string,64,48,5000,100000,10,random,Unsuccessful,Three-Way,347.99,348.29,3.05,344.68,352.29
+2026-12-23T17:29:10Z,AMD Ryzen 7 7700X 8-Core Processor,AMD64,windows,16,true,0.17.0,0b11165,,string,64,48,5000,100000,10,balanced,Successful,Standard,332.81,328.96,8.1,326.48,352.39
+2026-12-23T17:29:10Z,AMD Ryzen 7 7700X 8-Core Processor,AMD64,windows,16,true,0.17.0,0b11165,,string,64,48,5000,100000,10,balanced,Successful,Sentinel,231.87,232.23,2.66,227.93,235.95
+2026-12-23T17:29:10Z,AMD Ryzen 7 7700X 8-Core Processor,AMD64,windows,16,true,0.17.0,0b11165,,string,64,48,5000,100000,10,balanced,Successful,Two-Way,269.65,267.88,8.77,260.96,285.73
+2026-12-23T17:29:10Z,AMD Ryzen 7 7700X 8-Core Processor,AMD64,windows,16,true,0.17.0,0b11165,,string,64,48,5000,100000,10,balanced,Successful,Three-Way,220.94,219.75,2.94,217.79,225.07
+2026-12-23T17:29:10Z,AMD Ryzen 7 7700X 8-Core Processor,AMD64,windows,16,true,0.17.0,0b11165,,string,64,48,5000,100000,10,balanced,Unsuccessful,Standard,403.81,404.79,3.52,399.18,410.13
+2026-12-23T17:29:10Z,AMD Ryzen 7 7700X 8-Core Processor,AMD64,windows,16,true,0.17.0,0b11165,,string,64,48,5000,100000,10,balanced,Unsuccessful,Sentinel,282.98,281.68,3.01,280.95,289.5
+2026-12-23T17:29:10Z,AMD Ryzen 7 7700X 8-Core Processor,AMD64,windows,16,true,0.17.0,0b11165,,string,64,48,5000,100000,10,balanced,Unsuccessful,Two-Way,297.99,298.02,2.57,293.1,301.96
+2026-12-23T17:29:10Z,AMD Ryzen 7 7700X 8-Core Processor,AMD64,windows,16,true,0.17.0,0b11165,,string,64,48,5000,100000,10,balanced,Unsuccessful,Three-Way,273.41,272.67,2.18,271.38,278.85
