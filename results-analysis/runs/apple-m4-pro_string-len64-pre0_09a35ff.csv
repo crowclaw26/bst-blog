@@ -1,0 +1,17 @@
+timestamp,cpu,arch,os,cores,avx512,zig_version,git_sha,tag,key_type,key_len,shared_prefix,num_elements,num_iterations,num_runs,tree_type,search_type,test,mean_ns,median_ns,stddev_ns,min_ns,max_ns
+2026-12-23T17:40:19Z,Apple M4 Pro,arm64,darwin,14,,0.17.0,09a35ff,,string,64,0,5000,100000,10,random,Successful,Standard,61.9,61.08,3.06,58.72,68.75
+2026-12-23T17:40:19Z,Apple M4 Pro,arm64,darwin,14,,0.17.0,09a35ff,,string,64,0,5000,100000,10,random,Successful,Sentinel,101.13,99.8,3.35,98.59,109.47
+2026-12-23T17:40:19Z,Apple M4 Pro,arm64,darwin,14,,0.17.0,09a35ff,,string,64,0,5000,100000,10,random,Successful,Two-Way,115.81,115.08,4.01,111.41,123.88
+2026-12-23T17:40:19Z,Apple M4 Pro,arm64,darwin,14,,0.17.0,09a35ff,,string,64,0,5000,100000,10,random,Successful,Three-Way,58.24,57.57,3.17,54.84,63.44
+2026-12-23T17:40:19Z,Apple M4 Pro,arm64,darwin,14,,0.17.0,09a35ff,,string,64,0,5000,100000,10,random,Unsuccessful,Standard,122.08,121.72,2.11,118.88,126.26
+2026-12-23T17:40:19Z,Apple M4 Pro,arm64,darwin,14,,0.17.0,09a35ff,,string,64,0,5000,100000,10,random,Unsuccessful,Sentinel,157.52,156.71,6.03,150.45,172.88
+2026-12-23T17:40:19Z,Apple M4 Pro,arm64,darwin,14,,0.17.0,09a35ff,,string,64,0,5000,100000,10,random,Unsuccessful,Two-Way,162.51,160.96,6.58,158.06,180.73
+2026-12-23T17:40:19Z,Apple M4 Pro,arm64,darwin,14,,0.17.0,09a35ff,,string,64,0,5000,100000,10,random,Unsuccessful,Three-Way,101.56,100.6,4.3,97.25,110.97
+2026-12-23T17:40:19Z,Apple M4 Pro,arm64,darwin,14,,0.17.0,09a35ff,,string,64,0,5000,100000,10,balanced,Successful,Standard,61.81,61.75,1.26,59.93,63.66
+2026-12-23T17:40:19Z,Apple M4 Pro,arm64,darwin,14,,0.17.0,09a35ff,,string,64,0,5000,100000,10,balanced,Successful,Sentinel,65.86,65.78,1.32,64.13,67.89
+2026-12-23T17:40:19Z,Apple M4 Pro,arm64,darwin,14,,0.17.0,09a35ff,,string,64,0,5000,100000,10,balanced,Successful,Two-Way,75.92,75.47,1.87,73.96,79.31
+2026-12-23T17:40:19Z,Apple M4 Pro,arm64,darwin,14,,0.17.0,09a35ff,,string,64,0,5000,100000,10,balanced,Successful,Three-Way,58.64,59.27,2.57,53.95,61.99
+2026-12-23T17:40:19Z,Apple M4 Pro,arm64,darwin,14,,0.17.0,09a35ff,,string,64,0,5000,100000,10,balanced,Unsuccessful,Standard,119.41,118.72,2.73,117.05,126.42
+2026-12-23T17:40:19Z,Apple M4 Pro,arm64,darwin,14,,0.17.0,09a35ff,,string,64,0,5000,100000,10,balanced,Unsuccessful,Sentinel,117.72,116.71,2.88,115.0,124.98
+2026-12-23T17:40:19Z,Apple M4 Pro,arm64,darwin,14,,0.17.0,09a35ff,,string,64,0,5000,100000,10,balanced,Unsuccessful,Two-Way,122.43,120.77,3.74,119.29,129.89
+2026-12-23T17:40:19Z,Apple M4 Pro,arm64,darwin,14,,0.17.0,09a35ff,,string,64,0,5000,100000,10,balanced,Unsuccessful,Three-Way,98.39,97.33,2.63,96.59,103.34

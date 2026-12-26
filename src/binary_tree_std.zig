@@ -70,18 +70,18 @@ pub fn BinaryTreeStd(comptime T: type) type {
         /// Andersson's two-way search (iterative)
         pub fn member2(x: T, t: Tree) bool {
             var node = t;
-            var candidate: ?T = null;
+            var candidate: ?*Node = null;
 
             while (node) |curr| {
                 if (lessThan(x, curr.value)) {
                     node = curr.left;
                 } else {
-                    candidate = curr.value;
+                    candidate = curr;
                     node = curr.right;
                 }
             }
             if (candidate) |c| {
-                return equalTo(c, x);
+                return equalTo(c.value, x);
             }
             return false;
         }

@@ -98,6 +98,21 @@ Or using standard `python3`:
 python3 run_benchmarks.py
 ```
 
+### Benchmarks Used for Charts and Statistics
+
+The three key benchmarks used for the charts and statistics were found by running the following combinations (results are saved as CSV and JSON in `results-analysis/runs/`):
+
+```bash
+# Default f32 keys
+uv run run_benchmarks.py
+
+# 64-byte string keys with no shared prefix
+uv run run_benchmarks.py --string-keys --shared-prefix 0
+
+# 64-byte string keys with a 48-byte shared prefix
+uv run run_benchmarks.py --string-keys --shared-prefix 48
+```
+
 Sample output:
 ```text
 === BENCHMARK SUMMARY (10 runs, N=5000, M=100000) ===
