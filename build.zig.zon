@@ -33,7 +33,9 @@
     // internet connectivity.
     .dependencies = .{
         .zmida = .{
-            .path = "../zmida",
+            .url = "https://github.com/jnordwick/zmida/archive/c0a81a933880982c77b4698bef80d3084f5ff1d6.tar.gz",
+            .hash = "zmida-0.1.0-fcDuJqn0BwCSPBFV69UlSO56NGS0-eGA_Mg_xu_fGMI_",
+            .lazy = true,
         },
     },
     // Specifies the set of files and directories that are included in this package.
