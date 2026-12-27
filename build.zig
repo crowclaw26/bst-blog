@@ -119,6 +119,9 @@ pub fn build(b: *std.Build) void {
     const bench_step = b.step("bench", "Run zmida BST benchmarks (requires -Dzmida=true)");
     if (enable_zmida) {
         if (b.lazyDependency("zmida", .{ .target = target, .optimize = optimize })) |zmida| {
+            const bench_options = b.addOptions();
+            bench_options.addOption([]const u8, "git_sha", resolveGitSha(b));
+
             const bench_exe = b.addExecutable(.{
                 .name = "bst-bench",
                 .root_module = b.createModule(.{
@@ -128,6 +131,7 @@ pub fn build(b: *std.Build) void {
                     .imports = &.{
                         .{ .name = "zigtree", .module = mod },
                         .{ .name = "zmida", .module = zmida.module("zmida") },
+                        .{ .name = "build_options", .module = bench_options.createModule() },
                     },
                 }),
             });
@@ -181,4 +185,27 @@ pub fn build(b: *std.Build) void {
     //
     // Lastly, the Zig build system is relatively simple and self-contained,
     // and reading its source code will allow you to master it.
+}
+
+fn resolveGitSha(b: *std.Build) []const u8 {
+    var code: u8 = 0;
+    const raw_sha = b.runAllowFail(
+        &.{ "git", "rev-parse", "--short", "HEAD" },
+        &code,
+        .ignore,
+    ) catch return "unknown";
+    const sha = std.mem.trim(u8, raw_sha, " \t\r\n");
+    if (sha.len == 0) return "unknown";
+
+    var dirty_code: u8 = 0;
+    const raw_status = b.runAllowFail(
+        &.{ "git", "status", "--porcelain", "--untracked-files=no" },
+        &dirty_code,
+        .ignore,
+    ) catch return sha;
+    const status = std.mem.trim(u8, raw_status, " \t\r\n");
+    if (status.len > 0) {
+        return b.fmt("{s}-dirty", .{sha});
+    }
+    return sha;
 }

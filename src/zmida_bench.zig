@@ -1,5 +1,6 @@
 const std = @import("std");
 const zm = @import("zmida");
+const build_options = @import("build_options");
 const bts_std = @import("binary_tree_std.zig");
 const bts_sentinel = @import("binary_tree_sentinel.zig");
 const main_bench = @import("main.zig");
@@ -138,9 +139,10 @@ fn verifyAgreement(label: []const u8) !void {
 
 // ---- run one study ----
 
-/// `out_base` should omit the `.txt` extension because `zmida.Study.write_text`
-/// appends `.txt` automatically via `get_file()`.
-fn runStudy(label: []const u8, out_base: []const u8) !void {
+/// `out_prefix` should omit the `.txt` extension because `zmida.Study.write_text`
+/// appends `.txt` automatically via `get_file()`. Appends the build-time git
+/// commit hash so runs at different commits do not overwrite each other.
+fn runStudy(label: []const u8, out_prefix: []const u8) !void {
     try verifyAgreement(label);
 
     const funcs = .{ bench_member, bench_sentinel, bench_member2, bench_member3 };
@@ -151,6 +153,8 @@ fn runStudy(label: []const u8, out_base: []const u8) !void {
     var study = try zm.Study.run(label, config, funcs, args);
     defer study.deinit();
 
+    var out_buf: [256]u8 = undefined;
+    const out_base = try std.fmt.bufPrint(&out_buf, "{s}-{s}", .{ out_prefix, build_options.git_sha });
     try study.write_text(out_base, .{ .mode = .thru });
 }
 
