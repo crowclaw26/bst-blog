@@ -79,9 +79,15 @@ BALANCED=1 SUCCESSFUL_SEARCH=100 METHOD=twoway NUM_ELEMENTS=5000 NUM_ITERATIONS=
 
 ## Optional zmida Benchmarks (Linux)
 
+Zmida is a microbenchmarking harness library written in Zig (by jnordwick), designed for running low-level performance studies.
+
 The `zmida` benchmark (`zig-out/bin/bst-bench`) uses the optional [`zmida`](https://github.com/jnordwick/zmida) dependency and is gated behind `-Dzmida=true`. `zmida` is declared as a lazy dependency in `build.zig.zon`, so normal builds and tests never fetch it or create `zig-pkg/`.
 
 ```bash
+# Ensure permissions to run the test (lasts until reboot)
+
+sudo sysctl -w kernel.perf_event_paranoid=1
+
 # Build release binary and run the standard unit tests (5/5)
 zig build -Doptimize=ReleaseFast
 zig build test --summary all
