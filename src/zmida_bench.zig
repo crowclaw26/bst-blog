@@ -1,6 +1,5 @@
 const std = @import("std");
 const zm = @import("zmida");
-const build_options = @import("build_options");
 const bts_std = @import("binary_tree_std.zig");
 const bts_sentinel = @import("binary_tree_sentinel.zig");
 const main_bench = @import("main.zig");
@@ -137,12 +136,31 @@ fn verifyAgreement(label: []const u8) !void {
     }
 }
 
+fn resolveGitSha(allocator: std.mem.Allocator, io: std.Io) []const u8 {
+    const rev = std.process.run(allocator, io, .{
+        .argv = &.{ "git", "rev-parse", "--short", "HEAD" },
+    }) catch return "unknown";
+    if (!rev.term.success()) return "unknown";
+    const sha = std.mem.trim(u8, rev.stdout, " \t\r\n");
+    if (sha.len == 0) return "unknown";
+
+    const st = std.process.run(allocator, io, .{
+        .argv = &.{ "git", "status", "--porcelain", "--untracked-files=no" },
+    }) catch return sha;
+    if (!st.term.success()) return sha;
+    const status = std.mem.trim(u8, st.stdout, " \t\r\n");
+    if (status.len > 0) {
+        return std.fmt.allocPrint(allocator, "{s}-dirty", .{sha}) catch sha;
+    }
+    return sha;
+}
+
 // ---- run one study ----
 
 /// `out_prefix` should omit the `.txt` extension because `zmida.Study.write_text`
-/// appends `.txt` automatically via `get_file()`. Appends the build-time git
-/// commit hash so runs at different commits do not overwrite each other.
-fn runStudy(label: []const u8, out_prefix: []const u8) !void {
+/// appends `.txt` automatically via `get_file()`. Appends the git commit hash
+/// so runs at different commits do not overwrite each other.
+fn runStudy(label: []const u8, out_prefix: []const u8, git_sha: []const u8) !void {
     try verifyAgreement(label);
 
     const funcs = .{ bench_member, bench_sentinel, bench_member2, bench_member3 };
@@ -154,13 +172,15 @@ fn runStudy(label: []const u8, out_prefix: []const u8) !void {
     defer study.deinit();
 
     var out_buf: [256]u8 = undefined;
-    const out_base = try std.fmt.bufPrint(&out_buf, "{s}-{s}", .{ out_prefix, build_options.git_sha });
+    const out_base = try std.fmt.bufPrint(&out_buf, "{s}-{s}", .{ out_prefix, git_sha });
     try study.write_text(out_base, .{ .mode = .thru });
 }
 
 pub fn main(init: std.process.Init) !void {
-    zm.init(&init, .{ .pin_cpu = 1, .perf_cpu = true, .set_prio = -10 });
     const allocator = init.arena.allocator();
+    const git_sha = resolveGitSha(allocator, init.io);
+
+    zm.init(&init, .{ .pin_cpu = 1, .perf_cpu = true, .set_prio = -10 });
 
     const num_elements = parseEnvUsize(init.environ_map, "NUM_ELEMENTS", DEFAULT_NUM_ELEMENTS);
     const num_iterations = parseEnvUsize(init.environ_map, "NUM_ITERATIONS", DEFAULT_NUM_ITERATIONS);
@@ -204,20 +224,20 @@ pub fn main(init: std.process.Init) !void {
 
     g_search_keys = hit_keys;
     g_key_count = num_iterations;
-    try runStudy("random-hit", "bst-search-random-hit");
+    try runStudy("random-hit", "bst-search-random-hit", git_sha);
 
     g_search_keys = miss_keys;
     g_key_count = num_iterations;
-    try runStudy("random-miss", "bst-search-random-miss");
+    try runStudy("random-miss", "bst-search-random-miss", git_sha);
 
     // ---- 3 & 4. Balanced tree (hits & misses) ----
     try buildBothBalanced(allocator, tree_keys);
 
     g_search_keys = hit_keys;
     g_key_count = num_iterations;
-    try runStudy("balanced-hit", "bst-search-balanced-hit");
+    try runStudy("balanced-hit", "bst-search-balanced-hit", git_sha);
 
     g_search_keys = miss_keys;
     g_key_count = num_iterations;
-    try runStudy("balanced-miss", "bst-search-balanced-miss");
+    try runStudy("balanced-miss", "bst-search-balanced-miss", git_sha);
 }
